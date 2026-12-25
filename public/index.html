@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DayFlow | The Wizarding Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lato:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <h2>DayFlow</h2>
+                <p>Your magical daily planner</p>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="menu-title">YOUR SPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active" data-page="today">
+                    <span>☀</span>
+                    Today's Tasks
+                </button>
+
+                <button class="nav-item" data-page="calendar">
+                    <span>▦</span>
+                    Calendar
+                </button>
+
+                <button class="nav-item" data-page="performance">
+                    <span>✧</span>
+                    My Performance
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-divider"></div>
+                <p>✦ Make every day magical.</p>
+                <p class="quote">"It is our choices that show what we truly are."</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN AREA -->
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div>
+                    <p class="eyebrow">WELCOME TO YOUR MAGICAL SPACE</p>
+                    <h1 id="pageHeading">Today's Tasks</h1>
+                    <p id="pageSubtitle">A new day, a new adventure.</p>
+                </div>
+
+                <div class="date-display" id="todayLabel"></div>
+
+            </header>
+
+
+            <!-- TODAY PAGE -->
+            <section class="page active" id="todayPage">
+
+                <div class="daily-layout">
+
+                    <div class="daily-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">YOUR DAILY QUEST</p>
+                                <h2 id="selectedDate">Today's Tasks</h2>
+                            </div>
+
+                            <span class="magic-star">✦</span>
+                        </div>
+
+                        <div class="task-stats">
+                            <div>
+                                <span id="totalTasks">0</span>
+                                <small>Total Tasks</small>
+                            </div>
+
+                            <div>
+                                <span id="completedTasks">0</span>
+                                <small>Completed</small>
+                            </div>
+
+                            <div>
+                                <span id="pendingTasks">0</span>
+                                <small>Remaining</small>
+                            </div>
+                        </div>
+
+                        <div id="taskList"></div>
+
+                        <button class="add-floating-btn" id="openTaskForm">
+                            + Add a task
+                        </button>
+
+                    </div>
+
+
+                    <!-- ADD TASK PANEL -->
+                    <aside class="add-task-panel" id="addTaskPanel">
+
+                        <button class="close-panel" id="closeTaskForm">×</button>
+
+                        <p class="eyebrow">WRITE YOUR NEXT QUEST</p>
+                        <h2>New Task</h2>
+
+                        <form id="taskForm">
+
+                            <label for="taskTitle">Task name</label>
+                            <input
+                                type="text"
+                                id="taskTitle"
+                                placeholder="What needs to be done?"
+                                required
+                            >
+
+                            <label for="taskDescription">Description</label>
+                            <textarea
+                                id="taskDescription"
+                                placeholder="Add some details..."
+                            ></textarea>
+
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+
+                            <button type="submit" id="addTaskBtn">
+                                ✦ Save Task
+                            </button>
+
+                        </form>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+<!-- calender page -->            
+<section class="page" id="calendarPage">
+
+    <!-- Monthly Calendar -->
+    <div class="calendar-layout" id="calendarMonthView">
+
+        <div class="calendar-card">
+
+            <div class="calendar-header">
+                <button id="prevMonth">❮</button>
+                <h2 id="monthYear"></h2>
+                <button id="nextMonth">❯</button>
+            </div>
+
+            <div class="calendar-grid weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div class="calendar-grid" id="calendarDays"></div>
+
+            <div class="calendar-legend">
+                <span><i class="legend-dot green"></i> All completed</span>
+                <span><i class="legend-dot red"></i> Tasks pending</span>
+                <span><i class="legend-dot neutral"></i> No tasks</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Selected Date Daily View -->
+    <div id="calendarDayView" style="display: none;">
+
+        <button id="backToCalendar" class="back-calendar-btn">
+            ← Back to Calendar
+        </button>
+
+        <div class="daily-card calendar-daily-card">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR DAILY QUEST</p>
+                    <h2 id="calendarSelectedDate"></h2>
+                </div>
+                <span class="magic-star">✦</span>
+            </div>
+
+            <div class="task-stats">
+                <div>
+                    <span id="calendarTotal">0</span>
+                    <small>Total Tasks</small>
+                </div>
+
+                <div>
+                    <span id="calendarCompleted">0</span>
+                    <small>Completed</small>
+                </div>
+
+                <div>
+                    <span id="calendarPending">0</span>
+                    <small>Remaining</small>
+                </div>
+            </div>
+
+            <div id="calendarTaskList"></div>
+
+            <button class="add-floating-btn" id="calendarAddTask">
+                + Add a task
+            </button>
+
+            <form id="calendarTaskForm" style="display: none;">
+
+                <label for="calendarTaskTitle">Task name</label>
+                <input
+                    type="text"
+                    id="calendarTaskTitle"
+                    placeholder="What needs to be done?"
+                    required
+                >
+
+                <label for="calendarTaskDescription">Description</label>
+                <textarea
+                    id="calendarTaskDescription"
+                    placeholder="Add some details..."
+                ></textarea>
+
+                <label for="calendarTaskPriority">Priority</label>
+                <select id="calendarTaskPriority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <button type="submit" id="calendarSaveTask">
+                    ✦ Save Task
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <!-- PERFORMANCE PAGE -->
+            <section class="page" id="performancePage">
+
+                <div class="performance-grid">
+
+                    <div class="performance-card">
+                        <p>Total Tasks</p>
+                        <h2 id="performanceTotal">0</h2>
+                        <span>All your quests</span>
+                    </div>
+
+                    <div class="performance-card">
+                        <p>Completed</p>
+                        <h2 id="performanceCompleted">0</h2>
+                        <span>Successfully finished</span>
+                    </div>
+
+                    <div class="performance-card">
+                        <p>Pending</p>
+                        <h2 id="performancePending">0</h2>
+                        <span>Still awaiting you</span>
+                    </div>
+
+                    <div class="performance-card">
+                        <p>Completion Rate</p>
+                        <h2 id="performanceRate">0%</h2>
+                        <span>Overall progress</span>
+                    </div>
+
+                </div>
+
+                <div class="performance-detail">
+
+                    <p class="eyebrow">YOUR JOURNEY</p>
+                    <h2>Daily Performance</h2>
+
+                    <p class="performance-description">
+                        Every completed task is another step towards your goals.
+                    </p>
+
+                    <div id="performanceChart"></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- CELEBRATION EFFECT -->
+    <div id="celebrationLayer"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
